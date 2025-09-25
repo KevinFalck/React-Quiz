@@ -1,10 +1,11 @@
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 import Stack from "react-bootstrap/Stack";
-import { useQuiz } from "../contexts/QuizContext.jsx";
+import { useContext } from "react";
+import { QuizContext } from "../contexts/QuizContext.jsx";
 
 export default function QuestionItem({ question }) {
-  const { dispatch } = useQuiz();
+  const { dispatch } = useContext(QuizContext);
 
   const isValidated = question.validation !== null;
 
@@ -14,11 +15,9 @@ export default function QuestionItem({ question }) {
   };
 
   return (
-    <Card className="border-0 bg-light">
+    <Card>
       <Card.Body>
-        <Card.Title as="h6" className="mb-3">
-          Réponse
-        </Card.Title>
+        <Card.Title className="mb-3">Réponse</Card.Title>
         <div className="mb-3">{question.answer}</div>
         <Stack direction="horizontal" gap={2}>
           <Button

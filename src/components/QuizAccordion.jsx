@@ -1,10 +1,11 @@
+import React, { useContext } from "react";
 import Accordion from "react-bootstrap/Accordion";
 import Stack from "react-bootstrap/Stack";
 import QuestionItem from "./QuestionItem.jsx";
-import { useQuiz } from "../contexts/QuizContext.jsx";
+import { QuizContext } from "../contexts/QuizContext.jsx";
 
 export default function QuizAccordion({ category }) {
-  const { questions } = useQuiz();
+  const { questions } = useContext(QuizContext);
 
   const filtered =
     category === "Toutes"

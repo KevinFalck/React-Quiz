@@ -1,7 +1,9 @@
-import { createContext, useContext, useReducer } from "react";
+import React, { createContext, useReducer } from "react";
 import { quizReducer, initialQuestions } from "../reducers/quizReducer.jsx";
 
-const QuizContext = createContext({ questions: [], dispatch: () => {} });
+export const QuizContext = createContext({
+  questions: [],
+});
 
 export function QuizProvider({ children }) {
   const [questions, dispatch] = useReducer(quizReducer, initialQuestions);
@@ -11,8 +13,4 @@ export function QuizProvider({ children }) {
       {children}
     </QuizContext.Provider>
   );
-}
-
-export function useQuiz() {
-  return useContext(QuizContext);
 }
